@@ -298,7 +298,7 @@ const $ = id => document.getElementById(id);
 let state = null, pos = null, busy = false;
 let map = null, meMarker = null, accCircle = null, pointLayer = null, refining = false;
 const GOOD_ACC = 25;  // точность, при которой перестаём уточнять, метров
-const APP_VERSION = '6';
+const APP_VERSION = '7';
 let refreshing = false, lastRefresh = 0;
 
 // ---------- Запуск ----------
@@ -399,7 +399,8 @@ function renderButtons() {
   const tp = targetPoint();
   const end = tp ? tp.end : '';
   $('todayInfo').textContent = s.closedToday ? (isSup() ? 'День завершён. Хорошего отдыха!' :
-    'Смена на сегодня закрыта. Хорошего отдыха!') : (end && !isSup() ? 'Рабочий день до ' + end : '');
+    'Смена на сегодня закрыта. Хорошего отдыха!') : state.dayOff ? 'Сегодня выходной — отметка по желанию' :
+    (end && !isSup() ? 'Рабочий день до ' + end : '');
   updateNearest();
 }
 
